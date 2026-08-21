@@ -1,0 +1,601 @@
+deal_id,role,employee_id
+DEAL-0001,Sales,EMP-007
+DEAL-0001,Product Management,EMP-017
+DEAL-0001,Sales Support,EMP-011
+DEAL-0001,Consulting,EMP-021
+DEAL-0002,Sales,EMP-003
+DEAL-0002,Product Management,EMP-018
+DEAL-0002,Sales Support,EMP-012
+DEAL-0002,Consulting,EMP-022
+DEAL-0003,Sales,EMP-003
+DEAL-0003,Sales Support,EMP-013
+DEAL-0003,Product Management,EMP-019
+DEAL-0003,Consulting,EMP-023
+DEAL-0004,Consulting,EMP-024
+DEAL-0004,Sales,EMP-005
+DEAL-0004,Product Management,EMP-020
+DEAL-0004,Sales Support,EMP-014
+DEAL-0005,Sales,EMP-006
+DEAL-0005,Product Management,EMP-017
+DEAL-0005,Sales Support,EMP-015
+DEAL-0005,Consulting,EMP-025
+DEAL-0006,Sales,EMP-007
+DEAL-0006,Sales Support,EMP-016
+DEAL-0006,Product Management,EMP-018
+DEAL-0006,Consulting,EMP-021
+DEAL-0007,Consulting,EMP-022
+DEAL-0007,Sales,EMP-003
+DEAL-0007,Product Management,EMP-019
+DEAL-0007,Sales Support,EMP-011
+DEAL-0008,Sales,EMP-008
+DEAL-0008,Sales Support,EMP-012
+DEAL-0008,Product Management,EMP-020
+DEAL-0008,Consulting,EMP-023
+DEAL-0009,Sales,EMP-003
+DEAL-0009,Product Management,EMP-017
+DEAL-0009,Sales Support,EMP-013
+DEAL-0009,Consulting,EMP-024
+DEAL-0010,Consulting,EMP-025
+DEAL-0010,Sales,EMP-008
+DEAL-0010,Product Management,EMP-018
+DEAL-0010,Sales Support,EMP-014
+DEAL-0011,Consulting,EMP-021
+DEAL-0011,Sales,EMP-010
+DEAL-0011,Product Management,EMP-019
+DEAL-0011,Sales Support,EMP-015
+DEAL-0012,Sales,EMP-003
+DEAL-0012,Sales Support,EMP-016
+DEAL-0012,Product Management,EMP-020
+DEAL-0012,Consulting,EMP-022
+DEAL-0013,Sales,EMP-005
+DEAL-0013,Sales Support,EMP-011
+DEAL-0013,Product Management,EMP-017
+DEAL-0013,Consulting,EMP-023
+DEAL-0014,Sales,EMP-002
+DEAL-0014,Sales Support,EMP-012
+DEAL-0014,Product Management,EMP-018
+DEAL-0014,Consulting,EMP-024
+DEAL-0015,Sales,EMP-010
+DEAL-0015,Product Management,EMP-019
+DEAL-0015,Sales Support,EMP-013
+DEAL-0015,Consulting,EMP-025
+DEAL-0016,Consulting,EMP-021
+DEAL-0016,Sales,EMP-007
+DEAL-0016,Product Management,EMP-020
+DEAL-0016,Sales Support,EMP-014
+DEAL-0017,Sales,EMP-003
+DEAL-0017,Sales Support,EMP-015
+DEAL-0017,Product Management,EMP-017
+DEAL-0017,Consulting,EMP-022
+DEAL-0018,Sales,EMP-010
+DEAL-0018,Sales Support,EMP-016
+DEAL-0018,Product Management,EMP-018
+DEAL-0018,Consulting,EMP-023
+DEAL-0019,Sales,EMP-002
+DEAL-0019,Product Management,EMP-019
+DEAL-0019,Sales Support,EMP-011
+DEAL-0019,Consulting,EMP-024
+DEAL-0020,Consulting,EMP-025
+DEAL-0020,Sales,EMP-005
+DEAL-0020,Product Management,EMP-020
+DEAL-0020,Sales Support,EMP-012
+DEAL-0021,Sales,EMP-002
+DEAL-0021,Sales Support,EMP-013
+DEAL-0021,Product Management,EMP-017
+DEAL-0021,Consulting,EMP-021
+DEAL-0022,Sales,EMP-005
+DEAL-0022,Sales Support,EMP-014
+DEAL-0022,Product Management,EMP-018
+DEAL-0022,Consulting,EMP-023
+DEAL-0023,Sales,EMP-006
+DEAL-0023,Product Management,EMP-019
+DEAL-0023,Sales Support,EMP-015
+DEAL-0023,Consulting,EMP-023
+DEAL-0024,Sales,EMP-009
+DEAL-0024,Sales Support,EMP-016
+DEAL-0024,Product Management,EMP-020
+DEAL-0024,Consulting,EMP-024
+DEAL-0025,Consulting,EMP-025
+DEAL-0025,Sales,EMP-006
+DEAL-0025,Product Management,EMP-017
+DEAL-0025,Sales Support,EMP-011
+DEAL-0026,Sales,EMP-004
+DEAL-0026,Sales Support,EMP-012
+DEAL-0026,Product Management,EMP-018
+DEAL-0026,Consulting,EMP-021
+DEAL-0027,Consulting,EMP-022
+DEAL-0027,Sales,EMP-005
+DEAL-0027,Product Management,EMP-019
+DEAL-0027,Sales Support,EMP-013
+DEAL-0028,Sales,EMP-005
+DEAL-0028,Sales Support,EMP-014
+DEAL-0028,Product Management,EMP-020
+DEAL-0028,Consulting,EMP-023
+DEAL-0029,Consulting,EMP-024
+DEAL-0029,Sales,EMP-010
+DEAL-0029,Product Management,EMP-017
+DEAL-0029,Sales Support,EMP-015
+DEAL-0030,Sales,EMP-009
+DEAL-0030,Sales Support,EMP-016
+DEAL-0030,Product Management,EMP-018
+DEAL-0030,Consulting,EMP-025
+DEAL-0031,Sales,EMP-006
+DEAL-0031,Sales Support,EMP-011
+DEAL-0031,Product Management,EMP-019
+DEAL-0031,Consulting,EMP-021
+DEAL-0032,Sales,EMP-001
+DEAL-0032,Sales Support,EMP-012
+DEAL-0032,Product Management,EMP-020
+DEAL-0032,Consulting,EMP-023
+DEAL-0033,Sales,EMP-007
+DEAL-0033,Sales Support,EMP-013
+DEAL-0033,Product Management,EMP-017
+DEAL-0033,Consulting,EMP-023
+DEAL-0034,Consulting,EMP-024
+DEAL-0034,Sales,EMP-001
+DEAL-0034,Product Management,EMP-018
+DEAL-0034,Sales Support,EMP-014
+DEAL-0035,Sales,EMP-004
+DEAL-0035,Sales Support,EMP-015
+DEAL-0035,Product Management,EMP-019
+DEAL-0035,Consulting,EMP-025
+DEAL-0036,Sales,EMP-002
+DEAL-0036,Product Management,EMP-020
+DEAL-0036,Sales Support,EMP-016
+DEAL-0036,Consulting,EMP-021
+DEAL-0037,Sales,EMP-009
+DEAL-0037,Product Management,EMP-017
+DEAL-0037,Sales Support,EMP-011
+DEAL-0037,Consulting,EMP-022
+DEAL-0038,Sales,EMP-010
+DEAL-0038,Product Management,EMP-018
+DEAL-0038,Sales Support,EMP-012
+DEAL-0038,Consulting,EMP-023
+DEAL-0039,Sales,EMP-007
+DEAL-0039,Sales Support,EMP-013
+DEAL-0039,Product Management,EMP-019
+DEAL-0039,Consulting,EMP-023
+DEAL-0040,Sales,EMP-002
+DEAL-0040,Sales Support,EMP-014
+DEAL-0040,Product Management,EMP-020
+DEAL-0040,Consulting,EMP-025
+DEAL-0041,Consulting,EMP-021
+DEAL-0041,Sales,EMP-006
+DEAL-0041,Product Management,EMP-017
+DEAL-0041,Sales Support,EMP-015
+DEAL-0042,Sales,EMP-010
+DEAL-0042,Product Management,EMP-018
+DEAL-0042,Sales Support,EMP-016
+DEAL-0042,Consulting,EMP-022
+DEAL-0043,Sales,EMP-003
+DEAL-0043,Product Management,EMP-019
+DEAL-0043,Sales Support,EMP-011
+DEAL-0043,Consulting,EMP-023
+DEAL-0044,Consulting,EMP-024
+DEAL-0044,Sales,EMP-004
+DEAL-0044,Product Management,EMP-020
+DEAL-0044,Sales Support,EMP-012
+DEAL-0045,Sales,EMP-001
+DEAL-0045,Product Management,EMP-017
+DEAL-0045,Sales Support,EMP-013
+DEAL-0045,Consulting,EMP-025
+DEAL-0046,Sales,EMP-005
+DEAL-0046,Product Management,EMP-018
+DEAL-0046,Sales Support,EMP-014
+DEAL-0046,Consulting,EMP-021
+DEAL-0047,Sales,EMP-009
+DEAL-0047,Sales Support,EMP-015
+DEAL-0047,Product Management,EMP-019
+DEAL-0047,Consulting,EMP-022
+DEAL-0048,Sales,EMP-001
+DEAL-0048,Sales Support,EMP-016
+DEAL-0048,Product Management,EMP-020
+DEAL-0048,Consulting,EMP-023
+DEAL-0049,Sales,EMP-001
+DEAL-0049,Sales Support,EMP-011
+DEAL-0049,Product Management,EMP-017
+DEAL-0049,Consulting,EMP-023
+DEAL-0050,Sales,EMP-001
+DEAL-0050,Product Management,EMP-018
+DEAL-0050,Sales Support,EMP-012
+DEAL-0050,Consulting,EMP-025
+DEAL-0051,Sales,EMP-007
+DEAL-0051,Sales Support,EMP-013
+DEAL-0051,Product Management,EMP-019
+DEAL-0051,Consulting,EMP-021
+DEAL-0052,Sales,EMP-007
+DEAL-0052,Product Management,EMP-020
+DEAL-0052,Sales Support,EMP-014
+DEAL-0052,Consulting,EMP-022
+DEAL-0053,Consulting,EMP-023
+DEAL-0053,Sales,EMP-006
+DEAL-0053,Product Management,EMP-017
+DEAL-0053,Sales Support,EMP-015
+DEAL-0054,Sales,EMP-007
+DEAL-0054,Sales Support,EMP-016
+DEAL-0054,Product Management,EMP-018
+DEAL-0054,Consulting,EMP-024
+DEAL-0055,Sales,EMP-002
+DEAL-0055,Sales Support,EMP-011
+DEAL-0055,Product Management,EMP-019
+DEAL-0055,Consulting,EMP-025
+DEAL-0056,Sales,EMP-001
+DEAL-0056,Sales Support,EMP-012
+DEAL-0056,Product Management,EMP-020
+DEAL-0056,Consulting,EMP-021
+DEAL-0057,Sales,EMP-009
+DEAL-0057,Product Management,EMP-017
+DEAL-0057,Sales Support,EMP-013
+DEAL-0057,Consulting,EMP-022
+DEAL-0058,Sales,EMP-005
+DEAL-0058,Sales Support,EMP-014
+DEAL-0058,Product Management,EMP-018
+DEAL-0058,Consulting,EMP-023
+DEAL-0059,Sales,EMP-006
+DEAL-0059,Sales Support,EMP-015
+DEAL-0059,Product Management,EMP-019
+DEAL-0059,Consulting,EMP-024
+DEAL-0060,Sales,EMP-010
+DEAL-0060,Product Management,EMP-020
+DEAL-0060,Sales Support,EMP-016
+DEAL-0060,Consulting,EMP-025
+DEAL-0061,Sales,EMP-006
+DEAL-0061,Sales Support,EMP-011
+DEAL-0061,Product Management,EMP-017
+DEAL-0061,Consulting,EMP-023
+DEAL-0062,Sales,EMP-005
+DEAL-0062,Product Management,EMP-018
+DEAL-0062,Sales Support,EMP-012
+DEAL-0062,Consulting,EMP-022
+DEAL-0063,Sales,EMP-010
+DEAL-0063,Sales Support,EMP-013
+DEAL-0063,Product Management,EMP-019
+DEAL-0063,Consulting,EMP-023
+DEAL-0064,Sales,EMP-008
+DEAL-0064,Product Management,EMP-020
+DEAL-0064,Sales Support,EMP-014
+DEAL-0064,Consulting,EMP-024
+DEAL-0065,Sales,EMP-005
+DEAL-0065,Sales Support,EMP-015
+DEAL-0065,Product Management,EMP-017
+DEAL-0065,Consulting,EMP-025
+DEAL-0066,Consulting,EMP-021
+DEAL-0066,Sales,EMP-007
+DEAL-0066,Product Management,EMP-018
+DEAL-0066,Sales Support,EMP-016
+DEAL-0067,Sales,EMP-007
+DEAL-0067,Product Management,EMP-019
+DEAL-0067,Sales Support,EMP-011
+DEAL-0067,Consulting,EMP-022
+DEAL-0068,Consulting,EMP-023
+DEAL-0068,Sales,EMP-008
+DEAL-0068,Product Management,EMP-020
+DEAL-0068,Sales Support,EMP-012
+DEAL-0069,Consulting,EMP-024
+DEAL-0069,Sales,EMP-009
+DEAL-0069,Product Management,EMP-017
+DEAL-0069,Sales Support,EMP-013
+DEAL-0070,Consulting,EMP-025
+DEAL-0070,Sales,EMP-001
+DEAL-0070,Product Management,EMP-018
+DEAL-0070,Sales Support,EMP-014
+DEAL-0071,Sales,EMP-002
+DEAL-0071,Sales Support,EMP-015
+DEAL-0071,Product Management,EMP-019
+DEAL-0071,Consulting,EMP-021
+DEAL-0072,Sales,EMP-002
+DEAL-0072,Product Management,EMP-020
+DEAL-0072,Sales Support,EMP-016
+DEAL-0072,Consulting,EMP-022
+DEAL-0073,Consulting,EMP-023
+DEAL-0073,Sales,EMP-009
+DEAL-0073,Product Management,EMP-017
+DEAL-0073,Sales Support,EMP-011
+DEAL-0074,Sales,EMP-006
+DEAL-0074,Product Management,EMP-018
+DEAL-0074,Sales Support,EMP-012
+DEAL-0074,Consulting,EMP-024
+DEAL-0075,Sales,EMP-005
+DEAL-0075,Sales Support,EMP-013
+DEAL-0075,Product Management,EMP-019
+DEAL-0075,Consulting,EMP-025
+DEAL-0076,Sales,EMP-003
+DEAL-0076,Sales Support,EMP-014
+DEAL-0076,Product Management,EMP-020
+DEAL-0076,Consulting,EMP-021
+DEAL-0077,Consulting,EMP-022
+DEAL-0077,Sales,EMP-007
+DEAL-0077,Product Management,EMP-017
+DEAL-0077,Sales Support,EMP-015
+DEAL-0078,Consulting,EMP-023
+DEAL-0078,Sales,EMP-007
+DEAL-0078,Product Management,EMP-018
+DEAL-0078,Sales Support,EMP-016
+DEAL-0079,Sales,EMP-001
+DEAL-0079,Sales Support,EMP-011
+DEAL-0079,Product Management,EMP-019
+DEAL-0079,Consulting,EMP-024
+DEAL-0080,Sales,EMP-005
+DEAL-0080,Product Management,EMP-020
+DEAL-0080,Sales Support,EMP-012
+DEAL-0080,Consulting,EMP-025
+DEAL-0081,Consulting,EMP-021
+DEAL-0081,Sales,EMP-010
+DEAL-0081,Product Management,EMP-017
+DEAL-0081,Sales Support,EMP-013
+DEAL-0082,Sales,EMP-003
+DEAL-0082,Sales Support,EMP-014
+DEAL-0082,Product Management,EMP-018
+DEAL-0082,Consulting,EMP-022
+DEAL-0083,Sales,EMP-002
+DEAL-0083,Sales Support,EMP-015
+DEAL-0083,Product Management,EMP-019
+DEAL-0083,Consulting,EMP-023
+DEAL-0084,Consulting,EMP-024
+DEAL-0084,Sales,EMP-008
+DEAL-0084,Product Management,EMP-020
+DEAL-0084,Sales Support,EMP-016
+DEAL-0085,Sales,EMP-010
+DEAL-0085,Product Management,EMP-017
+DEAL-0085,Sales Support,EMP-011
+DEAL-0085,Consulting,EMP-025
+DEAL-0086,Consulting,EMP-021
+DEAL-0086,Sales,EMP-004
+DEAL-0086,Product Management,EMP-018
+DEAL-0086,Sales Support,EMP-012
+DEAL-0087,Sales,EMP-001
+DEAL-0087,Product Management,EMP-019
+DEAL-0087,Sales Support,EMP-013
+DEAL-0087,Consulting,EMP-022
+DEAL-0088,Sales,EMP-001
+DEAL-0088,Product Management,EMP-020
+DEAL-0088,Sales Support,EMP-014
+DEAL-0088,Consulting,EMP-023
+DEAL-0089,Sales,EMP-003
+DEAL-0089,Sales Support,EMP-015
+DEAL-0089,Product Management,EMP-017
+DEAL-0089,Consulting,EMP-024
+DEAL-0090,Sales,EMP-009
+DEAL-0090,Sales Support,EMP-016
+DEAL-0090,Product Management,EMP-018
+DEAL-0090,Consulting,EMP-023
+DEAL-0091,Sales,EMP-006
+DEAL-0091,Product Management,EMP-019
+DEAL-0091,Sales Support,EMP-011
+DEAL-0091,Consulting,EMP-021
+DEAL-0092,Sales,EMP-009
+DEAL-0092,Sales Support,EMP-012
+DEAL-0092,Product Management,EMP-020
+DEAL-0092,Consulting,EMP-022
+DEAL-0093,Consulting,EMP-023
+DEAL-0093,Sales,EMP-009
+DEAL-0093,Product Management,EMP-017
+DEAL-0093,Sales Support,EMP-013
+DEAL-0094,Consulting,EMP-024
+DEAL-0094,Sales,EMP-001
+DEAL-0094,Product Management,EMP-018
+DEAL-0094,Sales Support,EMP-014
+DEAL-0095,Consulting,EMP-025
+DEAL-0095,Sales,EMP-003
+DEAL-0095,Product Management,EMP-019
+DEAL-0095,Sales Support,EMP-015
+DEAL-0096,Sales,EMP-006
+DEAL-0096,Sales Support,EMP-016
+DEAL-0096,Product Management,EMP-020
+DEAL-0096,Consulting,EMP-023
+DEAL-0097,Sales,EMP-004
+DEAL-0097,Sales Support,EMP-011
+DEAL-0097,Product Management,EMP-017
+DEAL-0097,Consulting,EMP-022
+DEAL-0098,Sales,EMP-007
+DEAL-0098,Sales Support,EMP-012
+DEAL-0098,Product Management,EMP-018
+DEAL-0098,Consulting,EMP-023
+DEAL-0099,Sales,EMP-009
+DEAL-0099,Product Management,EMP-019
+DEAL-0099,Sales Support,EMP-013
+DEAL-0099,Consulting,EMP-024
+DEAL-0100,Consulting,EMP-025
+DEAL-0100,Sales,EMP-003
+DEAL-0100,Product Management,EMP-020
+DEAL-0100,Sales Support,EMP-014
+DEAL-0101,Sales,EMP-010
+DEAL-0101,Sales Support,EMP-015
+DEAL-0101,Product Management,EMP-017
+DEAL-0101,Consulting,EMP-023
+DEAL-0102,Consulting,EMP-022
+DEAL-0102,Sales,EMP-006
+DEAL-0102,Product Management,EMP-018
+DEAL-0102,Sales Support,EMP-016
+DEAL-0103,Sales,EMP-006
+DEAL-0103,Product Management,EMP-019
+DEAL-0103,Sales Support,EMP-011
+DEAL-0103,Consulting,EMP-023
+DEAL-0104,Sales,EMP-007
+DEAL-0104,Product Management,EMP-020
+DEAL-0104,Sales Support,EMP-012
+DEAL-0104,Consulting,EMP-024
+DEAL-0105,Sales,EMP-004
+DEAL-0105,Sales Support,EMP-013
+DEAL-0105,Product Management,EMP-017
+DEAL-0105,Consulting,EMP-025
+DEAL-0106,Sales,EMP-007
+DEAL-0106,Sales Support,EMP-014
+DEAL-0106,Product Management,EMP-018
+DEAL-0106,Consulting,EMP-021
+DEAL-0107,Sales,EMP-004
+DEAL-0107,Product Management,EMP-019
+DEAL-0107,Sales Support,EMP-015
+DEAL-0107,Consulting,EMP-022
+DEAL-0108,Sales,EMP-005
+DEAL-0108,Product Management,EMP-020
+DEAL-0108,Sales Support,EMP-016
+DEAL-0108,Consulting,EMP-023
+DEAL-0109,Sales,EMP-002
+DEAL-0109,Product Management,EMP-017
+DEAL-0109,Sales Support,EMP-011
+DEAL-0109,Consulting,EMP-024
+DEAL-0110,Sales,EMP-006
+DEAL-0110,Sales Support,EMP-012
+DEAL-0110,Product Management,EMP-018
+DEAL-0110,Consulting,EMP-025
+DEAL-0111,Sales,EMP-005
+DEAL-0111,Sales Support,EMP-013
+DEAL-0111,Product Management,EMP-019
+DEAL-0111,Consulting,EMP-021
+DEAL-0112,Sales,EMP-009
+DEAL-0112,Sales Support,EMP-014
+DEAL-0112,Product Management,EMP-020
+DEAL-0112,Consulting,EMP-023
+DEAL-0113,Sales,EMP-002
+DEAL-0113,Product Management,EMP-017
+DEAL-0113,Sales Support,EMP-015
+DEAL-0113,Consulting,EMP-023
+DEAL-0114,Sales,EMP-009
+DEAL-0114,Product Management,EMP-018
+DEAL-0114,Sales Support,EMP-016
+DEAL-0114,Consulting,EMP-024
+DEAL-0115,Sales,EMP-004
+DEAL-0115,Sales Support,EMP-011
+DEAL-0115,Product Management,EMP-019
+DEAL-0115,Consulting,EMP-023
+DEAL-0116,Sales,EMP-002
+DEAL-0116,Sales Support,EMP-012
+DEAL-0116,Product Management,EMP-020
+DEAL-0116,Consulting,EMP-021
+DEAL-0117,Sales,EMP-005
+DEAL-0117,Sales Support,EMP-013
+DEAL-0117,Product Management,EMP-017
+DEAL-0117,Consulting,EMP-022
+DEAL-0118,Sales,EMP-007
+DEAL-0118,Sales Support,EMP-014
+DEAL-0118,Product Management,EMP-018
+DEAL-0118,Consulting,EMP-023
+DEAL-0119,Sales,EMP-002
+DEAL-0119,Product Management,EMP-019
+DEAL-0119,Sales Support,EMP-015
+DEAL-0119,Consulting,EMP-024
+DEAL-0120,Sales,EMP-006
+DEAL-0120,Product Management,EMP-020
+DEAL-0120,Sales Support,EMP-016
+DEAL-0120,Consulting,EMP-025
+DEAL-0121,Sales,EMP-010
+DEAL-0121,Sales Support,EMP-011
+DEAL-0121,Product Management,EMP-017
+DEAL-0121,Consulting,EMP-021
+DEAL-0122,Consulting,EMP-022
+DEAL-0122,Sales,EMP-007
+DEAL-0122,Product Management,EMP-018
+DEAL-0122,Sales Support,EMP-012
+DEAL-0123,Sales,EMP-010
+DEAL-0123,Product Management,EMP-019
+DEAL-0123,Sales Support,EMP-013
+DEAL-0123,Consulting,EMP-023
+DEAL-0124,Sales,EMP-005
+DEAL-0124,Sales Support,EMP-014
+DEAL-0124,Product Management,EMP-020
+DEAL-0124,Consulting,EMP-024
+DEAL-0125,Sales,EMP-001
+DEAL-0125,Sales Support,EMP-015
+DEAL-0125,Product Management,EMP-017
+DEAL-0125,Consulting,EMP-025
+DEAL-0126,Sales,EMP-010
+DEAL-0126,Product Management,EMP-018
+DEAL-0126,Sales Support,EMP-016
+DEAL-0126,Consulting,EMP-021
+DEAL-0127,Consulting,EMP-022
+DEAL-0127,Sales,EMP-004
+DEAL-0127,Product Management,EMP-019
+DEAL-0127,Sales Support,EMP-011
+DEAL-0128,Sales,EMP-009
+DEAL-0128,Product Management,EMP-020
+DEAL-0128,Sales Support,EMP-012
+DEAL-0128,Consulting,EMP-023
+DEAL-0129,Sales,EMP-001
+DEAL-0129,Product Management,EMP-017
+DEAL-0129,Sales Support,EMP-013
+DEAL-0129,Consulting,EMP-024
+DEAL-0130,Sales,EMP-009
+DEAL-0130,Sales Support,EMP-014
+DEAL-0130,Product Management,EMP-018
+DEAL-0130,Consulting,EMP-025
+DEAL-0131,Consulting,EMP-021
+DEAL-0131,Sales,EMP-003
+DEAL-0131,Product Management,EMP-019
+DEAL-0131,Sales Support,EMP-015
+DEAL-0132,Sales,EMP-004
+DEAL-0132,Sales Support,EMP-016
+DEAL-0132,Product Management,EMP-020
+DEAL-0132,Consulting,EMP-022
+DEAL-0133,Consulting,EMP-023
+DEAL-0133,Sales,EMP-007
+DEAL-0133,Product Management,EMP-017
+DEAL-0133,Sales Support,EMP-011
+DEAL-0134,Sales,EMP-009
+DEAL-0134,Sales Support,EMP-012
+DEAL-0134,Product Management,EMP-018
+DEAL-0134,Consulting,EMP-024
+DEAL-0135,Sales,EMP-009
+DEAL-0135,Product Management,EMP-019
+DEAL-0135,Sales Support,EMP-013
+DEAL-0135,Consulting,EMP-025
+DEAL-0136,Sales,EMP-007
+DEAL-0136,Sales Support,EMP-014
+DEAL-0136,Product Management,EMP-020
+DEAL-0136,Consulting,EMP-021
+DEAL-0137,Sales,EMP-008
+DEAL-0137,Product Management,EMP-017
+DEAL-0137,Sales Support,EMP-015
+DEAL-0137,Consulting,EMP-022
+DEAL-0138,Sales,EMP-002
+DEAL-0138,Sales Support,EMP-016
+DEAL-0138,Product Management,EMP-018
+DEAL-0138,Consulting,EMP-023
+DEAL-0139,Consulting,EMP-024
+DEAL-0139,Sales,EMP-005
+DEAL-0139,Product Management,EMP-019
+DEAL-0139,Sales Support,EMP-011
+DEAL-0140,Sales,EMP-009
+DEAL-0140,Sales Support,EMP-012
+DEAL-0140,Product Management,EMP-020
+DEAL-0140,Consulting,EMP-025
+DEAL-0141,Sales,EMP-007
+DEAL-0141,Product Management,EMP-017
+DEAL-0141,Sales Support,EMP-013
+DEAL-0141,Consulting,EMP-021
+DEAL-0142,Sales,EMP-003
+DEAL-0142,Sales Support,EMP-014
+DEAL-0142,Product Management,EMP-018
+DEAL-0142,Consulting,EMP-023
+DEAL-0143,Sales,EMP-008
+DEAL-0143,Product Management,EMP-019
+DEAL-0143,Sales Support,EMP-015
+DEAL-0143,Consulting,EMP-023
+DEAL-0144,Sales,EMP-002
+DEAL-0144,Sales Support,EMP-016
+DEAL-0144,Product Management,EMP-020
+DEAL-0144,Consulting,EMP-024
+DEAL-0145,Sales,EMP-008
+DEAL-0145,Product Management,EMP-017
+DEAL-0145,Sales Support,EMP-011
+DEAL-0145,Consulting,EMP-025
+DEAL-0146,Sales,EMP-006
+DEAL-0146,Sales Support,EMP-012
+DEAL-0146,Product Management,EMP-018
+DEAL-0146,Consulting,EMP-023
+DEAL-0147,Consulting,EMP-022
+DEAL-0147,Sales,EMP-004
+DEAL-0147,Product Management,EMP-019
+DEAL-0147,Sales Support,EMP-013
+DEAL-0148,Consulting,EMP-023
+DEAL-0148,Sales,EMP-003
+DEAL-0148,Product Management,EMP-020
+DEAL-0148,Sales Support,EMP-014
+DEAL-0149,Sales,EMP-010
+DEAL-0149,Product Management,EMP-017
+DEAL-0149,Sales Support,EMP-015
+DEAL-0149,Consulting,EMP-024
+DEAL-0150,Sales,EMP-010
+DEAL-0150,Product Management,EMP-018
+DEAL-0150,Sales Support,EMP-016
+DEAL-0150,Consulting,EMP-025

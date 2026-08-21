@@ -1,0 +1,31 @@
+employee_id,name,function,department,comp_type,base_salary,benefits_cost,training_cost,entertainment_allowance,manager_id,fixed_cost_annual
+EMP-001,Aisyah Rahman,Sales,Sales,commission-based,127400.0,19300.0,8800.0,12000.0,,167500.0
+EMP-002,Wei Ming Tan,Sales,Sales,commission-based,111000.0,16400.0,7300.0,14000.0,EMP-001,148700.0
+EMP-003,Ravi Menon,Sales,Sales,commission-based,130600.0,20500.0,7000.0,19400.0,EMP-001,177500.0
+EMP-004,Nurul Ibrahim,Sales,Sales,commission-based,99000.0,13700.0,8700.0,26000.0,EMP-001,147400.0
+EMP-005,Jason Lim,Sales,Sales,commission-based,110300.0,17400.0,5900.0,13600.0,EMP-001,147200.0
+EMP-006,Siti Abdullah,Sales,Sales,commission-based,100400.0,16600.0,6800.0,13300.0,EMP-001,137100.0
+EMP-007,Kumar Pillai,Sales,Sales,commission-based,132000.0,21100.0,7500.0,18000.0,EMP-001,178600.0
+EMP-008,Mei Ling Wong,Sales,Sales,bonus-based,115100.0,14800.0,5100.0,8900.0,EMP-001,143900.0
+EMP-009,Farid Hassan,Sales,Sales,bonus-based,93800.0,12000.0,4100.0,9000.0,EMP-001,118900.0
+EMP-010,Daniel Ng,Sales,Sales,commission-based,100100.0,11100.0,6900.0,17000.0,EMP-001,135100.0
+EMP-011,Priya Nair,Sales Support,Sales Support,bonus-based,94200.0,10600.0,7100.0,4400.0,,116300.0
+EMP-012,Hafiz Osman,Sales Support,Sales Support,bonus-based,87400.0,9700.0,5100.0,3600.0,EMP-011,105800.0
+EMP-013,Yee Chen Chin,Sales Support,Sales Support,bonus-based,85800.0,14000.0,8000.0,2700.0,EMP-011,110500.0
+EMP-014,Aina Yusof,Sales Support,Sales Support,bonus-based,101500.0,16400.0,4600.0,2700.0,EMP-011,125200.0
+EMP-015,Suresh Kumar,Sales Support,Sales Support,bonus-based,71300.0,9600.0,3800.0,4500.0,EMP-011,89200.0
+EMP-016,Kai Lee,Sales Support,Sales Support,bonus-based,84900.0,12900.0,2300.0,2800.0,EMP-011,102900.0
+EMP-017,Zahra Salleh,Product Management,Product Management,bonus-based,112400.0,17000.0,4400.0,100.0,,133900.0
+EMP-018,Lok Yin Cheah,Product Management,Product Management,bonus-based,115300.0,15500.0,5400.0,1300.0,EMP-017,137500.0
+EMP-019,Arun Krishnan,Product Management,Product Management,bonus-based,111800.0,16400.0,3100.0,900.0,EMP-017,132200.0
+EMP-020,Nadia Kamal,Product Management,Product Management,bonus-based,115100.0,17100.0,7200.0,2100.0,EMP-017,141500.0
+EMP-021,Boon Hui Goh,Consulting,Consulting,commission-based,140100.0,17000.0,2500.0,4400.0,,164000.0
+EMP-022,Divya Reddy,Consulting,Consulting,commission-based,140500.0,23500.0,6800.0,200.0,EMP-021,171000.0
+EMP-023,Iqbal Karim,Consulting,Consulting,bonus-based,116600.0,13800.0,2300.0,2200.0,EMP-021,134900.0
+EMP-024,Shu Fen Teoh,Consulting,Consulting,bonus-based,112900.0,18600.0,6300.0,1800.0,EMP-021,139600.0
+EMP-025,Rajesh Subramaniam,Consulting,Consulting,bonus-based,142500.0,17500.0,7200.0,3600.0,EMP-021,170800.0
+EMP-026,Alia Zainal,Delivery,Delivery,bonus-based,71400.0,9200.0,8900.0,3700.0,,93200.0
+EMP-027,Chee Keong Loh,Delivery,Delivery,bonus-based,97000.0,15000.0,4500.0,1100.0,EMP-026,117600.0
+EMP-028,Meera Devi,Delivery,Delivery,bonus-based,100000.0,11600.0,2700.0,1800.0,EMP-026,116100.0
+EMP-029,Zul Aziz,Delivery,Delivery,bonus-based,91800.0,14200.0,2400.0,4500.0,EMP-026,112900.0
+EMP-030,Xin Yi Chong,Delivery,Delivery,bonus-based,91800.0,10500.0,6800.0,4400.0,EMP-026,113500.0
