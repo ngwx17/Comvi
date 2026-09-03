@@ -346,7 +346,7 @@ td.is-numeric { color: var(--text); }
 .trend-card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; flex-wrap: wrap; gap: 6px; }
 .trend-card-legend { font-size: 12.5px; color: var(--text-dim); }
 .trend-chart { position: relative; height: 170px; display: flex; align-items: flex-end; gap: 10px; }
-.trend-target-line { position: absolute; left: 0; right: 0; height: 1px; background: rgba(21, 128, 61, 0.5); }
+.trend-target-line { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dotted rgba(21, 128, 61, 0.7); }
 .trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; justify-content: flex-end; min-width: 0; }
 .trend-value { font-family: var(--font-mono); font-size: 12px; }
 .trend-bar { width: 100%; max-width: 54px; border-radius: 5px 5px 0 0; background: rgba(14, 116, 144, 0.18); border: 1px solid rgba(14, 116, 144, 0.4); border-bottom: none; transition: height 0.5s var(--ease); }
