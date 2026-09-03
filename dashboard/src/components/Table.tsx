@@ -24,7 +24,7 @@ export function Table<T>({ columns, rows, rowKey }: { columns: Column<T>[]; rows
           {rows.map((row) => (
             <tr key={rowKey(row)}>
               {columns.map((c) => (
-                <td key={c.key} style={{ textAlign: c.align ?? 'left' }}>
+                <td key={c.key} className={c.align === 'right' ? 'is-numeric' : undefined} style={{ textAlign: c.align ?? 'left' }}>
                   {c.render(row)}
                 </td>
               ))}

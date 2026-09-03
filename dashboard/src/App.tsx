@@ -82,7 +82,12 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Glocomp Commercial Return Model</h1>
+        <div className="app-header-title">
+          <div>
+            <span className="app-header-eyebrow">Glocomp · Problem 3</span>
+            <h1>Commercial Return Model</h1>
+          </div>
+        </div>
         <button className="secondary-btn" onClick={() => setShowGovernance((v) => !v)}>
           {showGovernance ? 'Hide governance' : 'Governance edit'}
         </button>
