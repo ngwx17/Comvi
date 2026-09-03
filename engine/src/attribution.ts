@@ -63,9 +63,24 @@ export const ATTRIBUTION_VERSIONS: AttributionConfigVersion[] = [
   { id: "v1_2023Q1", effectiveFrom: "2023-Q1", table: ATTRIBUTION },
 ];
 
-function quarterKey(quarter: string): number {
+/** Sortable integer key for a "YYYY-QN" quarter string — year * 4 + quarter number. */
+export function quarterKey(quarter: string): number {
   const [year, q] = quarter.split("-Q");
   return Number(year) * 4 + Number(q);
+}
+
+export function quarterFromKey(key: number): string {
+  const year = Math.floor((key - 1) / 4);
+  const q = key - year * 4;
+  return `${year}-Q${q}`;
+}
+
+export function nextQuarter(quarter: string): string {
+  return quarterFromKey(quarterKey(quarter) + 1);
+}
+
+export function maxQuarter(quarters: string[]): string {
+  return quarters.reduce((max, q) => (quarterKey(q) > quarterKey(max) ? q : max));
 }
 
 /** The version in effect for a deal closing in `quarter` — the latest version whose effectiveFrom is <= quarter. */

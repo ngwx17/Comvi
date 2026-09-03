@@ -6,6 +6,67 @@ brief, to know what's actually true right now.
 
 ---
 
+## 2026-09-03 — Implemented the Comvi dashboard usability redesign
+
+**State at start:** dashboard functionally complete but visually thin (Day 4
+build) with a later CSS-only polish pass (2026-08-20). User supplied a
+design-canvas handoff (`Comvi usability improvements.zip` →
+`design_handoff_comvi_usability/github.md`) — a full usability redesign
+reframing Company/Department/Individual around an interpretive 0–4x CRR
+scale, adding a quarter-range period switcher, and replacing the governance
+sidebar with a guided 4-step overlay drawer.
+
+**Actions taken:** Followed the spec end to end (plan at
+`C:\Users\ng_wx\.claude\plans\zippy-purring-riddle.md`):
+- **Engine**: `crr.ts` now takes an optional `QuarterRange` on
+  `companyCrr`/`departmentCrr`/`individualCrr` (omitted = today's all-time
+  behavior, verified unchanged); `individualCrr` left-joins
+  `dataset.employees` so zero-NGP people show at 0.00x instead of being
+  dropped; deleted the unused `fixedCostAnnual()` recompute helper (single
+  cost source is `emp.fixed_cost_annual`). New `engine/src/pathology.ts` —
+  `detectPathologies()` derives boxshifter/entertainment/uncredited flags
+  from the ledgers instead of reading the hardcoded CSV; thresholds
+  calibrated against the three named employees in
+  `dataset_v2/pathology_lookup.csv` (kept as a regression fixture — clean
+  separation, no false positives among the other 27). Moved `quarterKey` +
+  `quarterFromKey`/`nextQuarter`/`maxQuarter` into `attribution.ts` (exported),
+  deleted the dashboard's duplicate `quarter.ts`.
+- **Dashboard**: full rewrite of `App.tsx` (sticky header, period switcher,
+  version pill, level nav with counts/scope line/filter chip), `CompanyView`
+  (hero card + fixed 0–4x scale bar + trend chart + department/flag
+  mini-cards), `DepartmentView` (fixed-scale grid rows, drill-down),
+  `IndividualView` (search, flag-filter chips, sortable grid, avatar,
+  legend — replaces the old `Table.tsx`, now deleted), and the governance
+  flow (`GovernancePanel` → overlay drawer with 4 numbered steps + a real
+  checklist gating submit; `SplitPreview` → before/after diff). Added
+  `dashboard/src/constants.ts` (`TARGET_CRR`/`SCALE_CEILING`/tone rule/period
+  resolution) since Company/Department/Individual all share the tone-coloring
+  logic. New `dashboard/src/styles.css` classes for all of the above, plus
+  the first media queries the file has ever had.
+- Governance persistence and per-quarter cost were explicitly out of scope
+  per the spec ("does not block") — drawer copy now says "simulation,
+  in-memory only" instead of implying real persistence.
+
+**Verified:** `engine/npm run verify` reproduces the Day 3 baseline table
+exactly with `range` omitted (1.94x CRR, RM17.93M, 87%, etc.) — the
+regression check the redesign depends on. `tsc --noEmit` clean in both
+`engine/` and `dashboard/`, `oxlint` clean, `npm run build` succeeds in both
+packages. **Not verified in-browser**: the `/browse` skill's one-time binary
+build failed in this environment (`HTTPThread: could not find CA file:
+'...\windows-ca-bundle.pem'` — a local TLS/CA config issue, not an app bug).
+`vite preview` on port 4173 returns HTTP 200, but the visual/interaction
+walkthrough (period switcher, drill-down navigation, search/sort/filter,
+weight-grid Delivery-role fix, governance checklist gating, submit →
+confirmation) has only been reviewed in code, not exercised in a real
+browser session yet.
+
+**Open questions / risks carried forward:** fix the `/browse` CA-bundle
+issue (or use a different local browser) before trusting the UI without a
+manual look; the consultant-figure discrepancy and solo-entry eligibility
+items from the 2026-08-22 entry below are unrelated and still open.
+
+---
+
 ## 2026-08-22 — Created `Handoff_Brief_ProposalPDF.md` for the proposal-writing phase
 
 **State at start:** engine + dashboard build complete and verified (all
@@ -374,6 +435,51 @@ the next task.
   built or tested, since no engine exists.
 - The "does the edit still show the pathology" check for the Day 4
   governance UI (Handoff §3.2) — not yet relevant, no UI exists.
+
+---
+
+## 2026-09-03 — Department view "empty" investigation + period tab order
+
+**State at start:** Uncommitted rework in progress on `dashboard/src/App.tsx`,
+`DepartmentView.tsx`, and `styles.css` (period switcher, dept table redesign).
+User reported the Department screen showing empty and asked to make "All time"
+the first period tab.
+
+**Actions taken:** Verified the engine layer directly (`departmentCrr` /
+`buildFinancialLedger` against the real `dataset_v2` CSVs via a throwaway
+`tsx` script, since deleted) — it returns correct, non-empty CRR for all 5
+departments (1.34x–2.40x) over the full date range. Confirmed the likely
+cause instead: the dataset's newest quarter (2024-Q4) has 0 of its deals
+collected yet (collection lag, already called out in an `App.tsx` comment),
+so the "Q" (latest-quarter) period tab — previously the leftmost, most-clicked
+option in the segmented control — renders every screen including Department
+as empty/zero. `period` state already defaulted to `'all'`, but the tab order
+didn't match. Reordered `buildPeriodOptions()` in `dashboard/src/constants.ts`
+to list `all` first, `q`/`h`/`fy` after. Ran `tsc -b --noEmit` clean.
+
+Also previewed the app (Vite dev server + headless Chrome via CDP, since
+`gstack browse`'s bundled binary wasn't built on this machine and its `bun
+install` setup step failed on a CA-bundle error unrelated to this repo).
+Screenshotting the Department tab surfaced a second, real bug: the CRR
+progress bars were invisible, rendering as hairline slivers instead of
+filled bars. Root cause — `.dept-table-track` (`dashboard/src/styles.css`)
+is a `<span>` styled with `width: 100%; height: 10px` but no `display`
+override, so it stayed `display: inline` and the browser ignored both
+properties per CSS's inline-box rules. Added `display: block` to that rule.
+Re-screenshotted to confirm: bars now render at the correct proportional
+width with both markers visible.
+
+**Result / current state:** `dashboard/src/constants.ts` (new, untracked)
+and `dashboard/src/styles.css` (`.dept-table-track` display fix) updated.
+Verified via screenshot that Department now shows real data with working
+CRR bars. No other files touched this session.
+
+**Open questions / risks carried forward:** The larger in-progress rework
+(App.tsx/DepartmentView.tsx/rest of styles.css) is still uncommitted — not
+evaluated beyond confirming it type-checks and the department calc is
+correct. `gstack browse` isn't usable on this machine yet (bun install CA
+error during `./setup`) — worth revisiting if browser-driven QA is needed
+again.
 
 ---
 

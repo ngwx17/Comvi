@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
-import { normaliseWeights } from '@engine/attribution.js'
+import { ATTRIBUTION_VERSIONS, nextQuarter, normaliseWeights } from '@engine/attribution.js'
 import type { AttributionConfigVersion } from '@engine/attribution.js'
 import type { Role } from '@engine/types.js'
-import { Card } from '../components/Card'
 import { SplitPreview } from './SplitPreview'
-import { ARCHETYPE_KEYS, ILLUSTRATIVE_DEAL_AMOUNT } from '../archetypeKeys'
-import { nextQuarter } from '../quarter'
+import { ALL_ROLES, ARCHETYPE_KEYS, ILLUSTRATIVE_DEAL_AMOUNT } from '../archetypeKeys'
 
 export interface GovernanceSubmission {
   version: AttributionConfigVersion
@@ -15,142 +13,276 @@ export interface GovernanceSubmission {
   decreasedRoles: Role[]
 }
 
-function candidateQuarters(min: string, count: number): string[] {
-  const out = [min]
-  for (let i = 1; i < count; i++) out.push(nextQuarter(out[out.length - 1]))
-  return out
+interface EffectiveFromCard {
+  quarter: string
+  title: string
+  help: string
+}
+
+function buildEffectiveFromCards(minEffectiveFrom: string): EffectiveFromCard[] {
+  const plusOne = nextQuarter(minEffectiveFrom)
+  const plusTwo = nextQuarter(plusOne)
+  return [
+    { quarter: minEffectiveFrom, title: `Deals closing from ${minEffectiveFrom}`, help: 'Earliest allowed — the quarter after the last closed deal.' },
+    { quarter: plusOne, title: `Deals closing from ${plusOne}`, help: 'Gives department heads a quarter of notice.' },
+    { quarter: plusTwo, title: `Deals closing from ${plusTwo}`, help: 'Aligns with the next comp cycle.' },
+  ]
+}
+
+function nextVersionId(effectiveFrom: string): string {
+  const n = ATTRIBUTION_VERSIONS.filter((v) => v.effectiveFrom === effectiveFrom).length + 1
+  return `v_${effectiveFrom}_${n}`
 }
 
 export function GovernancePanel({
   currentVersionId,
   currentTable,
   minEffectiveFrom,
+  totalDeals,
   onSubmit,
+  onClose,
 }: {
   currentVersionId: string
   currentTable: Record<string, Partial<Record<Role, number>>>
   minEffectiveFrom: string
-  onSubmit: (submission: GovernanceSubmission) => void
+  totalDeals: number
+  onSubmit: (submission: GovernanceSubmission) => { restampedDealCount: number }
+  onClose: () => void
 }) {
   const [selectedKey, setSelectedKey] = useState(ARCHETYPE_KEYS[0].key)
-  const originalWeights = currentTable[selectedKey] ?? {}
+  const originalWeights = useMemo(() => currentTable[selectedKey] ?? {}, [currentTable, selectedKey])
   const [draftWeights, setDraftWeights] = useState<Partial<Record<Role, number>>>({ ...originalWeights })
   const [approver, setApprover] = useState('')
   const [reason, setReason] = useState('')
-  const quarters = useMemo(() => candidateQuarters(minEffectiveFrom, 8), [minEffectiveFrom])
-  const [effectiveFrom, setEffectiveFrom] = useState(quarters[0])
+  const effectiveFromCards = useMemo(() => buildEffectiveFromCards(minEffectiveFrom), [minEffectiveFrom])
+  const [effectiveFrom, setEffectiveFrom] = useState(effectiveFromCards[0].quarter)
   const [confirmation, setConfirmation] = useState<string | null>(null)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const selectedArchetype = ARCHETYPE_KEYS.find((a) => a.key === selectedKey)!
 
   function selectKey(key: string) {
     setSelectedKey(key)
     setDraftWeights({ ...(currentTable[key] ?? {}) })
     setConfirmation(null)
+    setSubmitError(null)
   }
 
   function setRoleWeight(role: Role, weight: number) {
     setDraftWeights((w) => ({ ...w, [role]: weight }))
     setConfirmation(null)
+    setSubmitError(null)
   }
 
-  const decreasedRoles = useMemo<Role[]>(() => {
+  const beforeShares = useMemo(() => {
     try {
-      const before = normaliseWeights(originalWeights)
-      const after = normaliseWeights(draftWeights)
-      const roles = new Set<Role>([...(Object.keys(before) as Role[]), ...(Object.keys(after) as Role[])])
-      return [...roles].filter((r) => (after[r] ?? 0) < (before[r] ?? 0))
+      return normaliseWeights(originalWeights)
     } catch {
-      return []
+      return {}
     }
-  }, [originalWeights, draftWeights])
+  }, [originalWeights])
 
-  const requiresApprover = decreasedRoles.length > 0
-  const previewValid = useMemo(() => {
+  const afterShares = useMemo(() => {
     try {
-      normaliseWeights(draftWeights)
-      return true
+      return normaliseWeights(draftWeights)
     } catch {
-      return false
+      return null
     }
   }, [draftWeights])
 
-  const canSubmit = previewValid && reason.trim().length > 0 && (!requiresApprover || approver.trim().length > 0)
+  const decreasedRoles = useMemo<Role[]>(() => {
+    if (!afterShares) return []
+    const roles = new Set<Role>([...(Object.keys(beforeShares) as Role[]), ...(Object.keys(afterShares) as Role[])])
+    return [...roles].filter((r) => (afterShares[r] ?? 0) < (beforeShares[r] ?? 0))
+  }, [beforeShares, afterShares])
+
+  const requiresApprover = decreasedRoles.length > 0
+  const weightsValid = afterShares !== null
+  const reasonDone = reason.trim().length > 0
+  const approverDone = !requiresApprover || approver.trim().length > 0
+  const canSubmit = weightsValid && reasonDone && approverDone
 
   function submit() {
-    const versionId = `v_gov_${Date.now()}`
-    const version: AttributionConfigVersion = {
-      id: versionId,
-      effectiveFrom,
-      table: { ...currentTable, [selectedKey]: draftWeights },
+    setSubmitError(null)
+    try {
+      const versionId = nextVersionId(effectiveFrom)
+      const version: AttributionConfigVersion = {
+        id: versionId,
+        effectiveFrom,
+        table: { ...currentTable, [selectedKey]: draftWeights },
+      }
+      const { restampedDealCount } = onSubmit({
+        version,
+        archetypeKeyLabel: selectedArchetype.label,
+        approver,
+        reason,
+        decreasedRoles,
+      })
+      const unaffected = totalDeals - restampedDealCount
+      setConfirmation(
+        `Registered. From ${effectiveFrom}, ${selectedArchetype.label.toLowerCase()} deals split under the new weights. ${unaffected} closed deal${unaffected === 1 ? '' : 's'} keep their original split.`
+      )
+      setApprover('')
+      setReason('')
+    } catch (e) {
+      setSubmitError(e instanceof Error ? e.message : String(e))
     }
-    const label = ARCHETYPE_KEYS.find((a) => a.key === selectedKey)?.label ?? selectedKey
-    onSubmit({ version, archetypeKeyLabel: label, approver, reason, decreasedRoles })
-    setConfirmation(`Registered ${versionId}, effective ${effectiveFrom}.`)
-    setApprover('')
-    setReason('')
   }
 
-  const roles = Object.keys(originalWeights) as Role[]
-
   return (
-    <Card title="Governance edit (Rulebook §7, §8)">
-      <p className="lede">
-        Currently governed by version <code>{currentVersionId}</code>. Edits below register a new version, forward-
-        dated — never rewrites a closed deal's split (§8.3).
-      </p>
+    <div className="drawer-overlay" onClick={onClose}>
+      <aside className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="drawer-header">
+          <div>
+            <div className="drawer-title">Change how deals are split</div>
+            <div className="drawer-sub">
+              Registers a new attribution version (simulation — in-memory only, resets on reload). Deals already closed keep the split
+              they were stamped with.
+            </div>
+          </div>
+          <button className="drawer-close" onClick={onClose} aria-label="Close governance drawer">
+            ×
+          </button>
+        </div>
 
-      <label className="field">
-        Archetype / variant
-        <select value={selectedKey} onChange={(e) => selectKey(e.target.value)}>
-          {ARCHETYPE_KEYS.map((a) => (
-            <option key={a.key} value={a.key}>
-              {a.label}
-            </option>
-          ))}
-        </select>
-      </label>
+        <div className="drawer-body">
+          <p className="lede">
+            Currently governed by version <code>{currentVersionId}</code>. Edits below register a new version, forward-dated — never
+            rewrites a closed deal's split (Rulebook §8.3).
+          </p>
 
-      <div className="weight-grid">
-        {roles.map((role) => (
-          <label className="field" key={role}>
-            {role}
-            <input
-              type="number"
-              min={0}
-              step={1}
-              value={draftWeights[role] ?? 0}
-              onChange={(e) => setRoleWeight(role, Number(e.target.value))}
-            />
-          </label>
-        ))}
-      </div>
+          <div className="drawer-step">
+            <div className="drawer-step-head">
+              <span className="drawer-step-number">1</span>
+              <span className="drawer-step-label">Which kind of deal</span>
+            </div>
+            <label className="field">
+              <select value={selectedKey} onChange={(e) => selectKey(e.target.value)}>
+                {ARCHETYPE_KEYS.map((a) => (
+                  <option key={a.key} value={a.key}>
+                    {a.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="drawer-help">{selectedArchetype.help}</p>
+          </div>
 
-      <SplitPreview weights={draftWeights} amount={ILLUSTRATIVE_DEAL_AMOUNT} />
+          <div className="drawer-step">
+            <div className="drawer-step-head">
+              <span className="drawer-step-number">2</span>
+              <span className="drawer-step-label">Adjust the weights</span>
+            </div>
+            <p className="drawer-help">Weights are relative — the share column is what actually gets paid out.</p>
 
-      <label className="field">
-        Effective from (forward-only — earliest available: {minEffectiveFrom})
-        <select value={effectiveFrom} onChange={(e) => setEffectiveFrom(e.target.value)}>
-          {quarters.map((q) => (
-            <option key={q} value={q}>
-              {q}
-            </option>
-          ))}
-        </select>
-      </label>
+            <div className="weight-table">
+              <div className="weight-table-head">
+                <span>Role</span>
+                <span>Weight</span>
+                <span>Share of deal</span>
+              </div>
+              {ALL_ROLES.map((role) => {
+                const before = beforeShares[role] ?? 0
+                const after = afterShares?.[role] ?? 0
+                const delta = after - before
+                const arrow = delta > 0.005 ? '↑' : delta < -0.005 ? '↓' : ''
+                const tone = delta > 0.005 ? 'good' : delta < -0.005 ? 'bad' : 'dim'
+                return (
+                  <div className="weight-table-row" key={role}>
+                    <span>{role}</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={1}
+                      value={draftWeights[role] ?? 0}
+                      onChange={(e) => setRoleWeight(role, Number(e.target.value))}
+                    />
+                    <span className="weight-share-cell">
+                      <span className="weight-share-track">
+                        <span className="weight-share-fill" style={{ width: `${after * 100}%` }} />
+                      </span>
+                      <span className={`is-numeric weight-share-pct tone-${tone === 'dim' ? 'accent' : tone}`}>
+                        {(after * 100).toFixed(1)}%{arrow && <span className={`weight-share-arrow weight-share-arrow-${tone}`}> {arrow}</span>}
+                      </span>
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
 
-      <label className="field">
-        Named approver {requiresApprover && <span className="required-note">— required: {decreasedRoles.join(', ')} share decreased</span>}
-        <input type="text" value={approver} onChange={(e) => setApprover(e.target.value)} placeholder="Dept head name" />
-      </label>
+            <SplitPreview currentWeights={originalWeights} draftWeights={draftWeights} amount={ILLUSTRATIVE_DEAL_AMOUNT} />
+          </div>
 
-      <label className="field">
-        Reason (mandatory, logged — §8.2)
-        <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} />
-      </label>
+          <div className="drawer-step">
+            <div className="drawer-step-head">
+              <span className="drawer-step-number">3</span>
+              <span className="drawer-step-label">When it starts</span>
+            </div>
+            <div className="radio-cards">
+              {effectiveFromCards.map((c) => (
+                <button
+                  key={c.quarter}
+                  className={c.quarter === effectiveFrom ? 'radio-card radio-card-active' : 'radio-card'}
+                  onClick={() => setEffectiveFrom(c.quarter)}
+                >
+                  <span className={c.quarter === effectiveFrom ? 'radio-dot radio-dot-active' : 'radio-dot'} />
+                  <span>
+                    <span className="radio-card-title">{c.title}</span>
+                    <span className="radio-card-help">{c.help}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <button className="primary-btn" disabled={!canSubmit} onClick={submit}>
-        Submit governance edit
-      </button>
-      {confirmation && <p className="confirmation-text">{confirmation}</p>}
-    </Card>
+          <div className="drawer-step">
+            <div className="drawer-step-head">
+              <span className="drawer-step-number">4</span>
+              <span className="drawer-step-label">Why</span>
+            </div>
+            <label className="field">
+              <textarea
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                rows={3}
+                placeholder="Logged against the version — e.g. Consulting now scopes every new-logo deal."
+              />
+            </label>
+          </div>
+
+          {requiresApprover && (
+            <div className="warning-panel">
+              <div className="warning-panel-title">A department head has to sign this off</div>
+              <p>{decreasedRoles.join(' and ')} lose share under these weights.</p>
+              <label className="field">
+                <input type="text" value={approver} onChange={(e) => setApprover(e.target.value)} placeholder="Dept head name" />
+              </label>
+            </div>
+          )}
+        </div>
+
+        <div className="drawer-footer">
+          <ul className="checklist">
+            <li className={weightsValid ? 'checklist-item checklist-item-done' : 'checklist-item'}>
+              <span>{weightsValid ? '✓' : '○'}</span> Weights add up to something splittable
+            </li>
+            <li className={reasonDone ? 'checklist-item checklist-item-done' : 'checklist-item'}>
+              <span>{reasonDone ? '✓' : '○'}</span> Reason for the change
+            </li>
+            <li className={approverDone ? 'checklist-item checklist-item-done' : 'checklist-item'}>
+              <span>{approverDone ? '✓' : '○'}</span>{' '}
+              {requiresApprover ? 'Named approver (required — a role loses share)' : 'No approval needed — nobody loses share'}
+            </li>
+          </ul>
+
+          <button className="primary-btn primary-btn-full" disabled={!canSubmit} onClick={submit}>
+            {canSubmit ? `Register version · effective ${effectiveFrom}` : 'Finish the checklist to register'}
+          </button>
+
+          {submitError && <p className="error-text">{submitError}</p>}
+          {confirmation && <p className="confirmation-panel">{confirmation}</p>}
+        </div>
+      </aside>
+    </div>
   )
 }
