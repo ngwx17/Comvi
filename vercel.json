@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo skip-root-install",
+  "buildCommand": "cd engine && npm install && npm run build && cd ../dashboard && npm install && npm run build",
+  "outputDirectory": "dashboard/dist"
+}
